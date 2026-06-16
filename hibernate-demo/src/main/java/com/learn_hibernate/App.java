@@ -20,7 +20,11 @@ public class App {
 
         Session session = factory.openSession();
 
+        Transaction transaction = session.beginTransaction();
+
         session.persist(s1);
+
+        transaction.commit();
 
     }
 }
