@@ -8,9 +8,9 @@ public class App {
     public static void main(String[] args) {
 
         Student s1 = new Student();
-        s1.setId(3);
-        s1.setName("robin chawla");
-        s1.setTech("cyber");
+        s1.setId(5);
+        s1.setName("dishu");
+        s1.setTech("database");
 
         //save with s1 object
 
@@ -28,7 +28,11 @@ public class App {
         // System.out.println(s1);
         // Student s1 = session.byId(Student.class).getReference(1);     lazy fetching -> if we do not print s1 , will not return query also, while find wil return query even if s1 is not printed
 
-        session.persist(s1);
+        session.persist(s1);  // to save
+        // session.merge(s1);  // to update
+
+        // Student s2 = session.find(Student.class, 4); 
+        // session.remove(s2);   //to delete we need to pass object
 
         transaction.commit();
 
